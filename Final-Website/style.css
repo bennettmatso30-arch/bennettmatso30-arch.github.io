@@ -1,0 +1,20 @@
+.homepage {
+    display: flex;
+  font-size: 15px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-around
+}
+
+body {
+    background-color: lightblue;
+}
+
+h1 {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background:lightseagreen;
+}
+
