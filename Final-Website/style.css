@@ -3,18 +3,79 @@
   font-size: 15px;
   align-items: center;
   flex-direction: row;
-  justify-content: space-around
+  justify-content: space-around;
+  background: #0000d1;
 }
 
 body {
     background-color: lightblue;
+    font-family: arial;
 }
 
 h1 {
-  display:flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  background:lightseagreen;
+  margin-bottom: 0;
+  background:#0000d1;
+  color: white;
 }
 
+.homepage a {
+  color: white;
+  border: solid 2px orange;
+  padding: 8px;
+  margin: 10px;
+}
+
+h2 {
+  color: #0000d1;
+  text-shadow: 1px white;
+}
+
+.content-box {
+  background: white;
+  border: solid;
+  margin: 10 px;
+  padding: 15px;
+}
+
+.main-photo {
+  width: 300px;
+  border: solid 3px;
+}
+
+.credit {
+  font-size: 13px;
+}
+
+.intro-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.intro-text {
+  width: 500px;
+  font-size: 20px;
+}
+
+.intro-image {
+  text-align: center;
+}
+
+.card-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: solid;
+  width: 300px;
+  margin: 10px;
+  padding: 10px;
+  background: #ffca6a;
+}
