@@ -1,5 +1,14 @@
+body {
+    background-color: #df575b;
+}
+
 h1 {
     color: red;
     margin:5px;
     background: green;
+}
+
+h2 {
+    color: green;
+    text-shadow: 1px 1px white;
 }
