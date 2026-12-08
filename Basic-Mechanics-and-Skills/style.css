@@ -1,14 +1,88 @@
 body {
-    background-color: #df575b;
+    background-color: #fff3d6;
+    font-family: arial;
 }
 
 h1 {
-    color: red;
-    margin:5px;
-    background: green;
+    margin-bottom: 0;
+    background: #b34700;
+    color: white;
 }
 
 h2 {
-    color: green;
+    color: #b34700;
     text-shadow: 1px 1px white;
 }
+
+.nav-bar {
+    display: flex;
+    font-size: 15px;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-around;
+    background: #b34700;
+}
+
+.nav-button {
+    color: white;
+    border: solid 2px #fff3d6;
+    padding: 8px;
+    margin: 10px;
+}
+
+.content-box {
+    background: white;
+    border: solid #b34700;
+    margin: 10px;
+    padding: 15px;
+}
+
+.intro-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.intro-text {
+    width: 500px;
+}
+
+ul {
+    line-height: 1.6;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.card-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid #b34700;
+    width: 300px;
+    margin: 10px;
+    padding: 10px;
+    background: white;
+}
+
+.beginner {
+    border-top: 8px solid green;
+}
+
+.intermediate {
+    border-top: 8px solid orange;
+}
+
+.advanced {
+    border-top: 8px solid red;
+}
+
