@@ -1,3 +1,51 @@
-h1 {
-    color: orange;
+body {
+    background-color: #e3f6e8;
+    font-family: arial;
 }
+
+h1 {
+    margin-bottom: 0;
+    background: #0a6b2e;
+    color: white;
+}
+
+h2 {
+    color: #0a6b2e;
+    text-shadow: 1px 1px white;
+}
+
+.nav-bar {
+    display: flex;
+    font-size: 15px;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-around;
+    background: #0a6b2e;
+}
+
+.nav-button {
+    color: white;
+    border: solid 2px #e3f6e8;
+    padding: 8px;
+    margin: 10px;
+}
+
+.content-box {
+    background: white;
+    border: solid #0a6b2e;
+    margin: 10px;
+    padding: 15px;
+}
+
+ul {
+    line-height: 1.6;
+}
+
+ol {
+    line-height: 1.6;
+}
+
+li {
+    margin-bottom: 10px
+}
+
