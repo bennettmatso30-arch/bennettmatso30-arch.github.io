@@ -32,6 +32,26 @@
         </ul>
     </div>
 
+    <h2>Try Quick Chat</h2>
+    <div class="content-box">
+        <p>Pick a group, then click a message to send it to your teammate</p>
+        <label for="group-select">Group:</label>
+        <select id="group-select">
+            <option value="Information">Information</option>
+            <option value="Compliments">Compliments</option>
+            <option value="Reactions">Reactions</option>
+            <option value="Apologies">Apologies</option>
+        </select>
+        <div id ="chat-buttons" class="button-row"></div>
+        <h3>Chat</h3>
+        <ul id="chat-log"></ul>
+        <p>Messages sent: <span id="chat-count">0</span></p>
+        <p id="chat-message"></p>
+        <button id="undo-chat">Remove Last Message</button>
+        <button id="clear-chat">Clear Chat</button>
+    </div>
+
+
     <h2>History of the Game</h2>
     <div class="card-row">
         <div class="summary-card">
@@ -52,6 +72,6 @@
         </div>
     </div>
 
-    <script src="sketch.js"></script>
+    <script src="quickchat.js"></script>
 </body>
 </html>

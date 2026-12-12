@@ -86,11 +86,15 @@
 
 <h2>Rank Tracker</h2>
 <div class="content-box">
+    <p>This is a simplified model. In the real game, MMR is hidden, changes by a different amount each match, and is tracked superately for each playlist</p>
     <p>MMR: <span id="mmr"></span></p>
     <p>Rank: <span id="rank"></span></p>
+    <p>Win rate: <span id="win-rate"></span></p>
     <button id="win-button">I Won (+25)</button>
     <button id="loss-button">I Lost (-25)</button>
     <p id="message"></p>
+    <h3>Match History</h3>
+    <ol id="history"></ol>
 </div>
 
     <script src="tracker.js"></script>
