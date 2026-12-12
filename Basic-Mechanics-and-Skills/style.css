@@ -86,3 +86,11 @@ li {
     border-top: 8px solid red;
 }
 
+#game-box {
+    text-align: center;
+}
+
+#game-box canvas {
+    max-width: 100%;
+    height: auto !important;
+}

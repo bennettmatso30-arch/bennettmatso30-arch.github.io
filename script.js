@@ -20,10 +20,14 @@ let score1 = 0;
 let score2 = 0;
 let gameOver = false;
 let state = 0;
+let hint = "";
+let hintTimer = 0;
+let shotLog = [];
 
 function setup() {
   createCanvas(canvasWidth, canvasHeight);
 }
+
 function intro() {
   background(220);
 
@@ -37,11 +41,10 @@ function intro() {
   text("HOW TO PLAY", 380, 260);
 
   textSize(16);
-  text("LEFT / RIGHT ARROWS = Move Player", 300, 300);
+  text("LEFT / RIGHT ARROWS = Drive", 300, 300);
   text("UP / DOWN ARROWS = Aim Shot", 300, 330);
-  text("SPACEBAR = Kick Ball", 300, 360);
+  text("SPACEBAR = Kick Ball (get close first!)", 300, 360);
   text("R = Reset Ball", 300, 390);
-text ("Player has to be touching ball to shoot", 300, 420)
   textSize(18);
   text("Score more goals than your opponent in 5 shots!", 220, 470);
 
@@ -58,6 +61,40 @@ function draw() {
     game();
   }
 }
+
+function drawCar(x, y, bodyColor, boosting) {
+  if (boosting) {
+    fill("orange");
+    triangle(x, y - 45, x, y - 25, x - 50, y - 35);
+  }
+  fill(bodyColor);
+  rect(x, y - 50, 180, 30);
+  rect(x + 50, y - 80, 80, 30);
+  fill("lightblue");
+  rect(x + 60, y - 74, 60, 18);
+  fill("black");
+  circle(x + 40, y - 20, 40);
+  circle(x + 140, y - 20, 40);
+}
+
+function drawShotLog(whichPlayer, x, y) {
+  fill("white");
+  textSize(16);
+  text("P" + whichPlayer, x, y + 5);
+  let count = 0;
+  for (let i = 0; i < shotLog.length; i++) {
+    if (shotLog[i].player === whichPlayer) {
+      if (shotLog[i].result === "goal") {
+        fill("green");
+      } else {
+        fill("red");
+      }
+      circle(x + 40 + count * 30, y, 20);
+      count = count + 1;
+    }
+  }
+}
+
 function game() {
   background("blue");
   fill("green");
@@ -77,13 +114,14 @@ function game() {
     square(850, 210 + 38 * i, 38);
   }
 
-  //move person
+  //move car
   if (keyIsDown(RIGHT_ARROW)) {
     personX = personX + 3;
   }
   if (keyIsDown(LEFT_ARROW)) {
     personX = personX - 3;
   }
+  personX = constrain(personX, 0, 150);
 
   //aim (my dad helped me with this so I could make the player be able to aim the direction)
   if (keyIsDown(UP_ARROW) && aim < 2.5) {
@@ -93,33 +131,14 @@ function game() {
     aim = aim - 0.02;
   }
 
-  //person
-  fill("tan");
-  circle(personX + 280, personY + 375, 100);
-  fill("black");
-  circle(personX + 265, personY + 360, 12);
-  circle(personX + 295, personY + 360, 12);
-  arc(personX + 280, personY + 385, 40, 30, 0, 60);
-  if (player === 1) {
-    fill("red");
-  } else {
-    fill("orange");
+  //player car
+  let carColor = "red";
+  if (player === 2) {
+    carColor = "orange";
   }
-  rect(personX + 270, personY + 425, 20, 200);
-  rect(personX + 290, personY + 455, 50, 20);
-  rect(personX + 220, personY + 455, 50, 20);
-  fill("lightblue");
-  rect(personX + 230, personY + 605, 60, 20);
-  rect(personX + 230, personY + 605, 20, 80);
-
-  //front leg (swings when kicking)
+  drawCar(personX + 190, 540, carColor, kickTimer > 0);
   if (kickTimer > 0) {
-    rect(personX + 315, personY + 585, 60, 20);
-    rect(personX + 375, personY + 585, 20, 80);
     kickTimer = kickTimer - 1;
-  } else {
-    rect(personX + 290, personY + 605, 60, 20);
-    rect(personX + 350, personY + 605, 20, 80);
   }
 
   //goalie
@@ -223,6 +242,17 @@ function game() {
   text("Shots left: " + shots, 250, 70);
   text("P1: " + score1 + "   P2: " + score2, 250, 100);
 
+  //shot log and hint
+  drawShotLog(1, 20, 565);
+  drawShotLog(2, 20, 590);
+
+  if (hintTimer > 0) {
+    fill("yellow");
+    textSize(24);
+    text(hint, 250, 220);
+    hintTimer = hintTimer - 1;
+  }
+
   if (gameOver) {
     fill("yellow");
     textSize(40);
@@ -250,34 +280,36 @@ function game() {
 }
 
 function keyPressed() {
-  if (key === "1" && gameOver) {
+  let k = key.toLowerCase();
+
+  if (k === "1" && gameOver) {
     score1 = 0;
     score2 = 0;
     shots = 5;
     player = 1;
-    goalieSpeed = 3;
+    goalieSpeed = 4;
     gameOver = false;
+    kicked = false;
+    shotLog = [];
     resetBall();
   }
-  if (key === "r") {
+  if (k === "r") {
     resetBall();
   }
-  if (key === "p") {
+  if (k === "p") {
     state = 1;
   }
-  if (
-    key === " " &&
-    shots > 0 &&
-    kicked === false &&
-    gameOver === false &&
-    personX + 370 >= circleX - 70 &&
-    personX + 370 <= circleX + 50
-  ) {
-    ballSpeed = barWidth / 10;
-    ballSpeedY = -aim * ballSpeed * 0.6;
-    shots = shots - 1;
-    kicked = true;
-    kickTimer = 10;
+  if (key === " " && state === 1 && shots > 0 && kicked === false && gameOver === false) {
+    if (personX + 370 >= circleX - 70 && personX + 370 <= circleX + 50) {
+      ballSpeed = barWidth / 10;
+      ballSpeedY = -aim * ballSpeed * 0.6;
+      shots = shots - 1;
+      kicked = true;
+      kickTimer = 10;
+    } else {
+      hint = "Drive closer to the ball!";
+      hintTimer = 90;
+    }
   }
 }
 
@@ -288,6 +320,13 @@ function mousePressed() {
 }
 
 function resetBall() {
+  if (kicked) {
+    let result = "miss";
+    if (goalScored) {
+      result = "goal";
+    }
+    shotLog.push({ player: player, result: result });
+  }
   if (kicked && shots === 0) {
     if (player === 1) {
       player = 2;
