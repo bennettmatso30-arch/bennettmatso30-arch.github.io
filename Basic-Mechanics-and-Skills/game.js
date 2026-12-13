@@ -23,10 +23,12 @@ let state = 0;
 let hint = "";
 let hintTimer = 0;
 let shotLog = [];
+let cloudX = 100;
+let cloud2X = 600;
 
 function setup() {
   let canvas = createCanvas(canvasWidth, canvasHeight);
-  document.getElementById("game-box").appendChild(canvas.elt);
+  canvas.parent("game-box");
 }
 
 function intro() {
@@ -96,12 +98,52 @@ function drawShotLog(whichPlayer, x, y) {
   }
 }
 
+function drawCloud(x, y) {
+  fill("white");
+  circle(x, y, 60);
+  circle(x + 35, y - 15, 70);
+  circle(x + 70, y, 60);
+  circle(x + 35, y + 10, 60);
+}
+
 function game() {
-  background("blue");
-  fill("green");
-  rect(0, canvasHeight - 100, canvasWidth, 100);
+  //sky
+  background("royalblue");
+
+  //sun
+  fill("orange");
+  circle(0, 0, 360);
   fill("yellow");
   circle(0, 0, 300);
+
+  //clouds (they drift across the sky)
+  drawCloud(cloudX, 180);
+  drawCloud(cloud2X, 380);
+  cloudX = cloudX + 0.5;
+  cloud2X = cloud2X + 0.3;
+  if (cloudX > canvasWidth + 100) {
+    cloudX = -100;
+  }
+  if (cloud2X > canvasWidth + 100) {
+    cloud2X = -100;
+  }
+
+  //hills
+  fill("darkgreen");
+  circle(150, 520, 380);
+  circle(480, 540, 300);
+
+  //grass stripes
+  for (let i = 0; i < 5; i++) {
+    fill("green");
+    rect(i * 200, canvasHeight - 100, 100, 100);
+    fill("forestgreen");
+    rect(i * 200 + 100, canvasHeight - 100, 100, 100);
+  }
+
+  //sideline
+  fill("white");
+  rect(0, canvasHeight - 100, canvasWidth, 5);
 
   //goal
   fill("white");
