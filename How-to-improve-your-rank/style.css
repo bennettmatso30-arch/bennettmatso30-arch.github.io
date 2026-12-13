@@ -49,3 +49,24 @@ li {
     margin-bottom: 10px
 }
 
+button {
+    font-size: 16px;
+    background: #0a6b2e;
+    color: white;
+    border: solid 2px #0a6b2e;
+    padding: 10px;
+    margin: 5px;
+}
+
+input {
+    font-size: 16px;
+    padding: 6px;
+    width: 80px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
