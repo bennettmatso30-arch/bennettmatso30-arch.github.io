@@ -46,6 +46,7 @@ h2 {
 
 .intro-text {
     width: 500px;
+    max-width: 100%;
 }
 
 ul {
@@ -93,4 +94,18 @@ li {
 #game-box canvas {
     max-width: 100%;
     height: auto !important;
+}
+
+.intro-image {
+    text-align: center;
+}
+
+.main-photo {
+    width: 300px;
+    max-width: 100%;
+    border: solid 3px #b34700;
+}
+
+.credit {
+    font-size: 13px;
 }
